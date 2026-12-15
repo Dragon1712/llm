@@ -1,0 +1,58 @@
+/home/xys/.conda/envs/svdllm/lib/python3.9/site-packages/transformers/utils/generic.py:441: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/xys/.conda/envs/svdllm/lib/python3.9/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/xys/.conda/envs/svdllm/lib/python3.9/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thouroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565
+GPU: NVIDIA GeForce RTX 5090
+PyTorch: 2.7.1+cu128
+
+[1/7] Loading model...
+Loading checkpoint shards:   0%|          | 0/33 [00:00<?, ?it/s]Loading checkpoint shards:   3%|▎         | 1/33 [00:00<00:10,  3.03it/s]Loading checkpoint shards:   6%|▌         | 2/33 [00:00<00:10,  3.08it/s]Loading checkpoint shards:   9%|▉         | 3/33 [00:00<00:10,  2.99it/s]Loading checkpoint shards:  12%|█▏        | 4/33 [00:01<00:09,  3.05it/s]Loading checkpoint shards:  15%|█▌        | 5/33 [00:01<00:09,  3.09it/s]Loading checkpoint shards:  18%|█▊        | 6/33 [00:01<00:08,  3.07it/s]Loading checkpoint shards:  21%|██        | 7/33 [00:02<00:08,  3.09it/s]Loading checkpoint shards:  24%|██▍       | 8/33 [00:02<00:08,  3.11it/s]Loading checkpoint shards:  27%|██▋       | 9/33 [00:02<00:07,  3.14it/s]Loading checkpoint shards:  30%|███       | 10/33 [00:03<00:07,  3.22it/s]Loading checkpoint shards:  33%|███▎      | 11/33 [00:03<00:06,  3.26it/s]Loading checkpoint shards:  36%|███▋      | 12/33 [00:03<00:06,  3.26it/s]Loading checkpoint shards:  39%|███▉      | 13/33 [00:04<00:06,  3.29it/s]Loading checkpoint shards:  42%|████▏     | 14/33 [00:04<00:05,  3.34it/s]Loading checkpoint shards:  45%|████▌     | 15/33 [00:04<00:05,  3.37it/s]Loading checkpoint shards:  48%|████▊     | 16/33 [00:04<00:05,  3.35it/s]Loading checkpoint shards:  52%|█████▏    | 17/33 [00:05<00:04,  3.36it/s]Loading checkpoint shards:  55%|█████▍    | 18/33 [00:05<00:04,  3.38it/s]Loading checkpoint shards:  58%|█████▊    | 19/33 [00:05<00:04,  3.36it/s]Loading checkpoint shards:  61%|██████    | 20/33 [00:06<00:03,  3.37it/s]Loading checkpoint shards:  64%|██████▎   | 21/33 [00:06<00:03,  3.40it/s]Loading checkpoint shards:  67%|██████▋   | 22/33 [00:06<00:03,  3.43it/s]Loading checkpoint shards:  70%|██████▉   | 23/33 [00:07<00:02,  3.45it/s]Loading checkpoint shards:  73%|███████▎  | 24/33 [00:07<00:02,  3.49it/s]Loading checkpoint shards:  76%|███████▌  | 25/33 [00:07<00:02,  3.51it/s]Loading checkpoint shards:  79%|███████▉  | 26/33 [00:07<00:02,  3.49it/s]Loading checkpoint shards:  82%|████████▏ | 27/33 [00:08<00:01,  3.49it/s]Loading checkpoint shards:  85%|████████▍ | 28/33 [00:08<00:01,  3.51it/s]Loading checkpoint shards:  88%|████████▊ | 29/33 [00:08<00:01,  3.51it/s]Loading checkpoint shards:  91%|█████████ | 30/33 [00:09<00:00,  3.49it/s]Loading checkpoint shards:  94%|█████████▍| 31/33 [00:09<00:00,  3.49it/s]Loading checkpoint shards:  97%|█████████▋| 32/33 [00:09<00:00,  3.51it/s]Loading checkpoint shards: 100%|██████████| 33/33 [00:09<00:00,  3.33it/s]Loading checkpoint shards: 100%|██████████| 33/33 [00:09<00:00,  3.32it/s]
+
+[2/7] Loading calibration data...
+Calibration samples: 16
+First input shape: (1, 2048)
+
+[3/7] Loading profiling matrix...
+Scaling matrix shape: (4096, 4096)
+Scaling matrix dtype: torch.float32
+
+[4/7] Capturing layer-0 inputs...
+Captured inputs: (16, 2048, 4096)
+Attention mask: (1, 1, 2048, 2048)
+Position ids: (1, 2048)
+
+[5/7] Building truncated SVD matrices...
+Original weight: (4096, 4096)
+Retained rank: 1638
+
+[6/7] Collecting q_proj X and Y...
+X shape: (32768, 1638)
+Y shape: (32768, 4096)
+X dtype: torch.float32
+Y dtype: torch.float32
+
+[7/7] Solving least squares...
+
+CPU solve begins...
+CPU solve time: 0.92 seconds
+
+GPU solve begins...
+GPU solve time: 0.18 seconds
+
+Comparing solutions...
+
+========== FINAL RESULTS ==========
+X shape: (32768, 1638)
+Y shape: (32768, 4096)
+Rank: 1638
+CPU solve time: 0.92 s
+GPU solve time: 0.18 s
+CPU/GPU solution relative difference: 6.66151609e-05
+CPU solution relative residual:       7.30824831e-04
+GPU solution relative residual:       7.30824948e-04
+===================================
+
+Diagnostic completed successfully.

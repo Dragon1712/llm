@@ -1,0 +1,108 @@
+/home/xys/.conda/envs/svdllm/lib/python3.9/site-packages/transformers/utils/generic.py:441: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/xys/.conda/envs/svdllm/lib/python3.9/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/xys/.conda/envs/svdllm/lib/python3.9/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+============================================================================
+LLaMA Transformer Block: Sequence Length Validation
+============================================================================
+GPU 0: NVIDIA GeForce RTX 5090
+GPU 1: NVIDIA GeForce RTX 5090
+Sequence lengths: [128, 512, 1024]
+
+[1/4] Loading layer-0 weights...
+Loaded layer tensors: 10
+
+[2/4] Building reference Transformer Block...
+Missing keys: []
+Unexpected keys: ['self_attn.rotary_emb.inv_freq']
+RoPE inv_freq max difference: 0.0
+
+============================================================================
+Testing sequence length = 128
+============================================================================
+Input shape: (1, 128, 4096)
+Single GPU time: 272.512 ms
+Dual GPU time  : 45.518 ms
+
+Attention output
+  Max absolute error : 1.4901161194e-07
+  Mean absolute error: 1.9174088983e-09
+  Relative error     : 6.0864168869e-07
+
+MLP output
+  Max absolute error : 1.4901161194e-07
+  Mean absolute error: 4.7597534802e-09
+  Relative error     : 4.9571289522e-07
+
+Final Block output
+  Max absolute error : 4.7683715820e-07
+  Mean absolute error: 6.3638188053e-09
+  Relative error     : 2.1485114538e-08
+
+Case result: PASS
+
+============================================================================
+Testing sequence length = 512
+============================================================================
+Input shape: (1, 512, 4096)
+Single GPU time: 22.409 ms
+Dual GPU time  : 64.333 ms
+
+Attention output
+  Max absolute error : 1.8626451492e-07
+  Mean absolute error: 1.3934473575e-09
+  Relative error     : 7.8444882259e-07
+
+MLP output
+  Max absolute error : 3.2782554626e-07
+  Mean absolute error: 4.2340788653e-09
+  Relative error     : 4.6974650831e-07
+
+Final Block output
+  Max absolute error : 4.7683715820e-07
+  Mean absolute error: 5.4267110805e-09
+  Relative error     : 1.9794049425e-08
+
+Case result: PASS
+
+============================================================================
+Testing sequence length = 1024
+============================================================================
+Input shape: (1, 1024, 4096)
+Single GPU time: 53.220 ms
+Dual GPU time  : 186.250 ms
+
+Attention output
+  Max absolute error : 2.6822090149e-07
+  Mean absolute error: 9.4523944227e-10
+  Relative error     : 7.1039373682e-07
+
+MLP output
+  Max absolute error : 4.1723251343e-07
+  Mean absolute error: 7.3182437887e-09
+  Relative error     : 7.7675145033e-07
+
+Final Block output
+  Max absolute error : 4.7683715820e-07
+  Mean absolute error: 8.0511899370e-09
+  Relative error     : 2.4027052360e-08
+
+Case result: PASS
+
+============================================================================
+FINAL SUMMARY
+============================================================================
+   Seq Len    Attention Error          MLP Error        Final Error     Result
+       128       6.086417e-07       4.957129e-07       2.148511e-08       PASS
+       512       7.844488e-07       4.697465e-07       1.979405e-08       PASS
+      1024       7.103937e-07       7.767515e-07       2.402705e-08       PASS
+
+Timing (reference only)
+Seq  128: single=272.512 ms, dual=45.518 ms
+Seq  512: single=22.409 ms, dual=64.333 ms
+Seq 1024: single=53.220 ms, dual=186.250 ms
+
+All sequence lengths passed: True
+============================================================================

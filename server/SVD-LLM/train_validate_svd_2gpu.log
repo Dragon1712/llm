@@ -1,0 +1,90 @@
+/home/xys/.conda/envs/svdllm/lib/python3.9/site-packages/transformers/utils/generic.py:441: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/xys/.conda/envs/svdllm/lib/python3.9/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/xys/.conda/envs/svdllm/lib/python3.9/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+PyTorch: 2.7.1+cu128
+GPU 0: NVIDIA GeForce RTX 5090
+GPU 1: NVIDIA GeForce RTX 5090
+Batch Size: 1
+Sequence Length: 128
+Learning Rate: 1e-05
+正在从 CPU mmap 加载 checkpoint...
+模型类型: LlamaForCausalLM
+Tokenizer 类型: LlamaTokenizer
+参数 dtype: torch.float32
+模型参数量: 5442539520
+
+========== 输入数据 ==========
+输入来源: Tokenizer 编码的真实文本
+Input IDs shape: (1, 128)
+Sequence Length: 128
+
+========== 分配模型到两张 GPU ==========
+GPU 3 参数量: 2721267712
+GPU 5 参数量: 2721271808
+其他设备参数量: 0
+
+GPU 3 参数张量数量: 257
+GPU 5 参数张量数量: 258
+可训练参数总量: 5442539520
+
+========== 前向传播之前 ==========
+GPU0: allocated=10.25 GB, reserved=10.33 GB, peak_allocated=10.25 GB, peak_reserved=10.33 GB
+GPU1: allocated=10.25 GB, reserved=10.33 GB, peak_allocated=10.25 GB, peak_reserved=10.33 GB
+
+========== Forward ==========
+完成 Layer 0, device=cuda:0, shape=(1, 128, 4096)
+完成 Layer 15, device=cuda:0, shape=(1, 128, 4096)
+完成 Layer 16, device=cuda:1, shape=(1, 128, 4096)
+完成 Layer 31, device=cuda:1, shape=(1, 128, 4096)
+
+真实语言模型 Loss: 9.50406265258789
+
+========== Backward ==========
+反向传播完成。
+
+========== 梯度检查 ==========
+GPU 3: 有梯度参数张量=257, 非零梯度张量=257, 梯度 L2 Norm=4.04882252e+03, Max |Grad|=4.24234283e+02
+GPU 5: 有梯度参数张量=258, 非零梯度张量=258, 梯度 L2 Norm=1.57008450e+03, Max |Grad|=4.95768661e+01
+GPU3 embedding: max_grad=4.24234283e+02, grad_norm=3.42119971e+03
+GPU3 layer0 q_proj: max_grad=6.77386066e-03, grad_norm=5.84003590e-02
+GPU5 layer16 q_proj: max_grad=7.58901355e-04, grad_norm=2.37083286e-02
+GPU5 lm_head: max_grad=1.57312226e+00, grad_norm=2.14387226e+01
+
+========== Optimizer Step ==========
+SGD 参数更新完成。
+
+========== 参数更新检查 ==========
+GPU3_embedding: 发生变化的元素数量=1024/1024
+GPU3_layer0_q: 发生变化的元素数量=16/1024
+GPU5_layer16_q: 发生变化的元素数量=4/1024
+GPU5_lm_head: 发生变化的元素数量=0/1024
+
+========== 训练完成后的显存 ==========
+GPU0: allocated=20.49 GB, reserved=22.34 GB, peak_allocated=21.35 GB, peak_reserved=22.34 GB
+GPU1: allocated=20.51 GB, reserved=22.51 GB, peak_allocated=21.36 GB, peak_reserved=22.51 GB
+
+========== 最终验证结果 ==========
+Loss finite: True
+GPU 3 gradients: PASS
+GPU 5 gradients: PASS
+关键参数梯度: PASS
+两卡参数更新: FAIL
+
+双 GPU Forward + Backward + Optimizer Step: FAIL
+
+========== 实验发生异常 ==========
+Traceback (most recent call last):
+  File "/home/xys/code/WZL/llm/svdllm/SVD-LLM/train_validate_svd_2gpu.py", line 431, in <module>
+    main()
+  File "/home/xys/code/WZL/llm/svdllm/SVD-LLM/train_validate_svd_2gpu.py", line 423, in main
+    raise RuntimeError("双 GPU 训练链路验证未全部通过")
+RuntimeError: 双 GPU 训练链路验证未全部通过
+Traceback (most recent call last):
+  File "/home/xys/code/WZL/llm/svdllm/SVD-LLM/train_validate_svd_2gpu.py", line 431, in <module>
+    main()
+  File "/home/xys/code/WZL/llm/svdllm/SVD-LLM/train_validate_svd_2gpu.py", line 423, in main
+    raise RuntimeError("双 GPU 训练链路验证未全部通过")
+RuntimeError: 双 GPU 训练链路验证未全部通过

@@ -1,0 +1,37 @@
+=================================================================
+Single-GPU vs Dual-GPU q_proj Numerical Validation
+=================================================================
+Logical GPU 0: NVIDIA GeForce RTX 5090
+Logical GPU 1: NVIDIA GeForce RTX 5090
+
+[1/5] Loading real q_proj weight...
+Weight shape: (4096, 4096)
+Weight dtype: torch.float32
+
+[2/5] Generating deterministic input...
+Input shape: (1024, 4096)
+Input seed: 42
+
+[3/5] Single-GPU computation on physical GPU 3...
+Single-GPU output: (1024, 4096)
+Single-GPU average time: 0.551 ms
+
+[4/5] Dual-GPU computation on physical GPUs 3 and 5...
+Dual-GPU output: (1024, 4096)
+Dual-GPU average time: 3.547 ms
+
+[5/5] Comparing numerical results...
+
+=================================================================
+VALIDATION RESULTS
+=================================================================
+Maximum absolute error : 1.5020370483e-05
+Mean absolute error    : 7.5761454355e-07
+Relative error         : 5.4389812476e-07
+
+Single-GPU time        : 0.551 ms
+Dual-GPU time          : 3.547 ms
+Speed ratio (single/dual): 0.1554x
+
+Output shapes equal: True
+=================================================================

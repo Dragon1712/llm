@@ -1,0 +1,94 @@
+/home/xys/.conda/envs/svdllm/lib/python3.9/site-packages/transformers/utils/generic.py:441: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+You are using the default legacy behaviour of the <class 'transformers.models.llama.tokenization_llama.LlamaTokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thouroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565
+/home/xys/.conda/envs/svdllm/lib/python3.9/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/xys/.conda/envs/svdllm/lib/python3.9/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+================================================================================
+FULL LLAMA-7B: SINGLE GPU vs TWO GPU LOGITS VALIDATION
+================================================================================
+GPU 0: NVIDIA GeForce RTX 5090
+GPU 1: NVIDIA GeForce RTX 5090
+Precision: torch.float16
+Sequence lengths: [128, 512]
+
+[1/5] Loading tokenizer...
+Tokenizer loaded.
+
+[2/5] Loading complete LLaMA-7B model...
+Loading checkpoint shards:   0%|          | 0/33 [00:00<?, ?it/s]Loading checkpoint shards:   3%|▎         | 1/33 [00:00<00:11,  2.88it/s]Loading checkpoint shards:   6%|▌         | 2/33 [00:00<00:10,  2.90it/s]Loading checkpoint shards:   9%|▉         | 3/33 [00:01<00:10,  2.99it/s]Loading checkpoint shards:  12%|█▏        | 4/33 [00:01<00:09,  3.04it/s]Loading checkpoint shards:  15%|█▌        | 5/33 [00:01<00:09,  3.04it/s]Loading checkpoint shards:  18%|█▊        | 6/33 [00:01<00:08,  3.08it/s]Loading checkpoint shards:  21%|██        | 7/33 [00:02<00:08,  3.09it/s]Loading checkpoint shards:  24%|██▍       | 8/33 [00:02<00:08,  3.11it/s]Loading checkpoint shards:  27%|██▋       | 9/33 [00:02<00:07,  3.13it/s]Loading checkpoint shards:  30%|███       | 10/33 [00:03<00:07,  3.08it/s]Loading checkpoint shards:  33%|███▎      | 11/33 [00:03<00:07,  3.09it/s]Loading checkpoint shards:  36%|███▋      | 12/33 [00:03<00:06,  3.12it/s]Loading checkpoint shards:  39%|███▉      | 13/33 [00:04<00:06,  3.12it/s]Loading checkpoint shards:  42%|████▏     | 14/33 [00:04<00:06,  3.15it/s]Loading checkpoint shards:  45%|████▌     | 15/33 [00:04<00:05,  3.23it/s]Loading checkpoint shards:  48%|████▊     | 16/33 [00:05<00:05,  3.29it/s]Loading checkpoint shards:  52%|█████▏    | 17/33 [00:05<00:04,  3.34it/s]Loading checkpoint shards:  55%|█████▍    | 18/33 [00:05<00:04,  3.38it/s]Loading checkpoint shards:  58%|█████▊    | 19/33 [00:05<00:04,  3.41it/s]Loading checkpoint shards:  61%|██████    | 20/33 [00:06<00:03,  3.41it/s]Loading checkpoint shards:  64%|██████▎   | 21/33 [00:06<00:03,  3.29it/s]Loading checkpoint shards:  67%|██████▋   | 22/33 [00:06<00:03,  3.32it/s]Loading checkpoint shards:  70%|██████▉   | 23/33 [00:07<00:02,  3.35it/s]Loading checkpoint shards:  73%|███████▎  | 24/33 [00:07<00:02,  3.38it/s]Loading checkpoint shards:  76%|███████▌  | 25/33 [00:07<00:02,  3.39it/s]Loading checkpoint shards:  79%|███████▉  | 26/33 [00:08<00:02,  3.41it/s]Loading checkpoint shards:  82%|████████▏ | 27/33 [00:08<00:01,  3.42it/s]Loading checkpoint shards:  85%|████████▍ | 28/33 [00:08<00:01,  3.43it/s]Loading checkpoint shards:  88%|████████▊ | 29/33 [00:08<00:01,  3.45it/s]Loading checkpoint shards:  91%|█████████ | 30/33 [00:09<00:00,  3.45it/s]Loading checkpoint shards:  94%|█████████▍| 31/33 [00:09<00:00,  3.45it/s]Loading checkpoint shards:  97%|█████████▋| 32/33 [00:09<00:00,  3.46it/s]Loading checkpoint shards: 100%|██████████| 33/33 [00:10<00:00,  3.32it/s]Loading checkpoint shards: 100%|██████████| 33/33 [00:10<00:00,  3.26it/s]
+Number of layers: 32
+Hidden size: 4096
+Vocabulary size: 32000
+
+[3/5] Preparing input sequences...
+
+[4/5] Running single GPU reference...
+
+Single GPU: sequence length = 128
+Logits shape: (1, 128, 32000)
+Single GPU time: 508.374 ms
+
+Single GPU: sequence length = 512
+Logits shape: (1, 512, 32000)
+Single GPU time: 81.526 ms
+
+Moving model layers to two GPUs...
+GPU 0: Embedding + Layers 0~15
+GPU 1: Layers 16~31 + Final Norm + LM Head
+
+Running two GPU inference...
+
+======================================================================
+Two GPU: sequence length = 128
+======================================================================
+Logits shape: (1, 128, 32000)
+Two GPU time: 81.904 ms
+
+Full logits comparison:
+  Max absolute error : 0.0000000000e+00
+  Mean absolute error: 0.0000000000e+00
+  Relative error     : 0.0000000000e+00
+
+Last token logits comparison:
+  Relative error     : 0.0000000000e+00
+
+Greedy next-token comparison:
+  Single GPU token: [29889]
+  Two GPU token   : [29889]
+  Same prediction : True
+
+Numerical result: PASS
+
+======================================================================
+Two GPU: sequence length = 512
+======================================================================
+Logits shape: (1, 512, 32000)
+Two GPU time: 48.724 ms
+
+Full logits comparison:
+  Max absolute error : 0.0000000000e+00
+  Mean absolute error: 0.0000000000e+00
+  Relative error     : 0.0000000000e+00
+
+Last token logits comparison:
+  Relative error     : 0.0000000000e+00
+
+Greedy next-token comparison:
+  Single GPU token: [29889]
+  Two GPU token   : [29889]
+  Same prediction : True
+
+Numerical result: PASS
+
+================================================================================
+FINAL FULL MODEL VALIDATION SUMMARY
+================================================================================
+   Seq Len     Logits Rel Err       Last Rel Err   Same Token     Result
+       128       0.000000e+00       0.000000e+00         True       PASS
+       512       0.000000e+00       0.000000e+00         True       PASS
+
+All numerical checks passed: True
+All greedy predictions identical: True
+================================================================================

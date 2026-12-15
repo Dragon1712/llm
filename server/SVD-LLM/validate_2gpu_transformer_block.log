@@ -1,0 +1,73 @@
+/home/xys/.conda/envs/svdllm/lib/python3.9/site-packages/transformers/utils/generic.py:441: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/xys/.conda/envs/svdllm/lib/python3.9/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/xys/.conda/envs/svdllm/lib/python3.9/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+========================================================================
+Full LLaMA Transformer Block: Single GPU vs Dual GPU
+========================================================================
+GPU 0: NVIDIA GeForce RTX 5090
+GPU 1: NVIDIA GeForce RTX 5090
+
+[1/6] Loading layer-0 checkpoint shard...
+Loaded tensors: 10
+  self_attn.q_proj.weight                       (4096, 4096)
+  self_attn.k_proj.weight                       (4096, 4096)
+  self_attn.v_proj.weight                       (4096, 4096)
+  self_attn.o_proj.weight                       (4096, 4096)
+  mlp.gate_proj.weight                          (11008, 4096)
+  mlp.down_proj.weight                          (4096, 11008)
+  mlp.up_proj.weight                            (11008, 4096)
+  input_layernorm.weight                        (4096,)
+  post_attention_layernorm.weight               (4096,)
+  self_attn.rotary_emb.inv_freq                 (64,)
+
+[2/6] Building reference Transformer Block...
+Missing keys: []
+Unexpected keys: ['self_attn.rotary_emb.inv_freq']
+
+[3/6] Preparing deterministic input...
+Input shape: (1, 16, 4096)
+Attention mask shape: (1, 1, 16, 16)
+
+[4/6] Running reference block on GPU 0...
+Single output shape: (1, 16, 4096)
+Single block time: 284.419 ms
+
+[5/6] Running tensor-parallel block on GPUs 0 and 1...
+
+[6/6] Comparing single-GPU and dual-GPU results...
+
+Attention output
+  Reference shape : (1, 16, 4096)
+  Candidate shape : (1, 16, 4096)
+  Max abs error   : 3.3527612686e-08
+  Mean abs error  : 9.6445229580e-10
+  Relative error  : 1.3044693400e-07
+
+MLP output
+  Reference shape : (1, 16, 4096)
+  Candidate shape : (1, 16, 4096)
+  Max abs error   : 5.9604644775e-08
+  Mean abs error  : 1.2959875395e-09
+  Relative error  : 1.4873095379e-07
+
+Final Transformer Block output
+  Reference shape : (1, 16, 4096)
+  Candidate shape : (1, 16, 4096)
+  Max abs error   : 2.3841857910e-07
+  Mean abs error  : 2.1932504701e-09
+  Relative error  : 1.2325496774e-08
+
+========================================================================
+FINAL SUMMARY
+========================================================================
+Single GPU block time : 284.419 ms
+Attention relative err: 1.3044693400e-07
+MLP relative err      : 1.4873095379e-07
+Final relative err    : 1.2325496774e-08
+
+Output shapes equal: True
+Numerical check (relative error < 1e-5): True
+========================================================================

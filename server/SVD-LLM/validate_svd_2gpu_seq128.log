@@ -1,0 +1,44 @@
+/home/xys/.conda/envs/svdllm/lib/python3.9/site-packages/transformers/utils/generic.py:441: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/xys/.conda/envs/svdllm/lib/python3.9/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/home/xys/.conda/envs/svdllm/lib/python3.9/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+PyTorch: 2.7.1+cu128
+GPU 数量: 2
+GPU 0: NVIDIA GeForce RTX 5090
+GPU 1: NVIDIA GeForce RTX 5090
+
+输入 token shape: (1, 128)
+随机种子: 20261212
+加载 checkpoint（CPU mmap）...
+参数 dtype: torch.float32
+参数量: 5442539520
+
+========== 单 GPU 前向计算 ==========
+单 GPU Logits shape: (1, 128, 32000)
+GPU0: allocated=0.01 GB, reserved=0.02 GB
+GPU1: allocated=0.00 GB, reserved=0.00 GB
+加载 checkpoint（CPU mmap）...
+
+========== 双 GPU 分层前向计算 ==========
+完成 Layer 00, hidden_states=(1, 128, 4096), device=cuda:0
+完成 Layer 15, hidden_states=(1, 128, 4096), device=cuda:0
+完成 Layer 16, hidden_states=(1, 128, 4096), device=cuda:1
+完成 Layer 31, hidden_states=(1, 128, 4096), device=cuda:1
+双 GPU Logits shape: (1, 128, 32000)
+GPU0: allocated=10.26 GB, reserved=10.39 GB
+GPU1: allocated=10.26 GB, reserved=10.39 GB
+
+========== Logits 数值比较 ==========
+Max absolute error : 0.0000000000e+00
+Mean absolute error: 0.0000000000e+00
+Relative error     : 0.0000000000e+00
+Last token max error : 0.0000000000e+00
+Single GPU next token: [29879]
+Dual GPU next token  : [29879]
+
+验证结果: PASS
+
+========== 最终结果 ==========
+SVD 压缩模型双 GPU 数值验证: PASS

@@ -103,3 +103,17 @@
 4. 关闭日期。
 
 不得仅将状态改为“已解决”而不附证据。
+
+
+## I-015：Hybrid TSQR 原型尚未完成数值验证
+
+- 状态：开放；当前最高优先级
+- 现象：已在独立分支加入 `hybrid_tsqr.py` 和 CPU 测试，但尚无测试日志。
+- 风险：QR/SVD 的数值精度、GPU stream/CPU pinned-memory 传输、实际峰值显存、转置 down_proj 因子恢复仍需验证。
+- 下一步：
+  1. 在服务器运行 `python -m unittest -v test_hybrid_tsqr.py`；
+  2. 通过后只测试第 0 层 up_proj；
+  3. 与同一 `W@L` 的单卡 `torch.linalg.svd` 比较奇异值、rank-k 重构和反 Whitening 后矩阵；
+  4. 记录两卡峰值显存和完整日志；
+  5. up_proj 通过后才验证 down_proj。
+- 关闭条件：CPU 测试、真实 GPU 数值测试和资源日志齐备，并通过预先设定的误差阈值。

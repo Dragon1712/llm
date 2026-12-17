@@ -220,3 +220,20 @@
 - 失败错误原文（若有）：
 - 结论（只写证据支持的内容）：
 - 下一步：
+
+
+### EXP-20261217-01：Hybrid TSQR-SVD 原型与 CPU 代数测试（代码准备阶段）
+
+- 状态：**已实现但未验证**
+- 分支：`feature/hybrid-2gpu-tsqr`
+- 文件：
+  - `server/SVD-LLM/hybrid_tsqr.py`
+  - `server/SVD-LLM/test_hybrid_tsqr.py`
+  - `server/SVD-LLM/HYBRID_2GPU_README.md`
+- 实现范围：双路局部 QR、堆叠 R 的 QR/SVD、保留秩左奇异向量恢复、CPU 因子缓存、FP64 inverse -> FP32 cast、wide transpose factor swap、inverse whitening。
+- 设计边界：只处理两块均满足 transformed rows >= output columns 的 tall-skinny 问题；q_proj square matrix 明确拒绝。
+- 计划 CPU 命令：`python -m unittest -v test_hybrid_tsqr.py`（需在 `server/SVD-LLM` 目录执行）。
+- 计划真实实验：第 0 层 up_proj，GPU 3/4 或用户指定的两张空闲 5090；对照单卡完整 SVD 的奇异值、白化后 rank-k 重构、反白化后权重重构；记录两卡峰值显存。
+- 当前结果：没有 CPU 测试日志、没有 GPU 日志、没有真实权重分解结果；**不得标记为测试通过**。
+- 当前环境限制：本次会话执行环境为 PyTorch CPU-only（2.10.0+cpu），无 CUDA，无法代替服务器测试。
+- 下一步：先执行 CPU 测试；通过后仅运行 up_proj，不启动 32 层批量压缩。

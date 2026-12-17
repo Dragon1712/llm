@@ -128,3 +128,19 @@ python validate_llama7b_whitening_tsqr.py
 - `ISSUES.md`：关闭或新增问题时附证据。
 - `SESSION_HANDOFF.md`：更新下一步唯一明确任务。
 - 同步代码、配置、日志和记忆文件到 GitHub；若连接没有写入权限，则明确告知用户手动上传，不得声称已提交。
+
+
+## 10. 2026-12-17 最新交接：Hybrid TSQR 原型
+
+- 当前分支：`feature/hybrid-2gpu-tsqr`，基于 main `5246c8303b5e2c2f78ad476717b1380c988cae9c`。
+- 已新增 `server/SVD-LLM/hybrid_tsqr.py`、`test_hybrid_tsqr.py`、`HYBRID_2GPU_README.md`；原始 `SVDLLM.py` 未改。
+- 该原型实现双路 TSQR、CPU Q/R 缓存、FP64 inverse 后转 FP32、wide transpose 方向变换，并拒绝 square q_proj。
+- **不要声称已验证**：本轮没有运行 CPU tests，也没有 RTX 5090 CUDA 测试。
+- 下一步只做一件事：服务器端先运行 CPU tests；通过后进行第 0 层 up_proj 真实矩阵双卡/单卡 SVD 对照。不要直接跑 down_proj、q_proj 或全模型。
+- 服务器建议命令：
+  ```bash
+  cd /home/xys/code/WZL/llm/svdllm/SVD-LLM
+  conda activate svdllm
+  python -m unittest -v test_hybrid_tsqr.py
+  ```
+- CPU 测试通过后，先确认两张目标 RTX 5090 空闲及可用显存，再准备 up_proj 真实权重测试。不得设置错误的 CUDA_VISIBLE_DEVICES 映射；设备编号以本次 `nvidia-smi` 与脚本配置一致为准。

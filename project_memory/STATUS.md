@@ -153,3 +153,17 @@
 - 真实矩阵 TSQR 结果和输出文件。
 - 最近一次实验的命令、配置、环境与日志。
 - GitHub 是否已同步相应代码和日志。
+
+
+## 8. 2026-12-17：混合双卡 TSQR 原型阶段
+
+- 已确定方案 A：模型层级并行 + 两卡大矩阵 TSQR + CPU 缓存；原始 `SVDLLM.py` 保持不动。
+- 当前开发分支：`feature/hybrid-2gpu-tsqr`。
+- 开发分支起点：main Commit `5246c8303b5e2c2f78ad476717b1380c988cae9c`。
+- 新增 `server/SVD-LLM/hybrid_tsqr.py`：独立 TSQR-SVD 原型，支持 tall 直接分解、wide 转置分解、FP64 求逆后转 FP32、CPU 缓存和 square matrix 拒绝。
+- 新增 `server/SVD-LLM/test_hybrid_tsqr.py`：小规模 CPU 代数测试。
+- 新增 `server/SVD-LLM/HYBRID_2GPU_README.md`：接口和实验门槛说明。
+- 当前最新开发分支 Commit：`c16ab1f6e27cb6b5bdcdfa2227f6e06a8b18b22b`（文档提交；需以分支实时 HEAD 为准）。
+- **验证状态：代码已写入 GitHub 分支，但本轮尚未在服务器 RTX 5090 上运行；CPU 单元测试也尚未执行。** 本对话执行环境无 CUDA，不能据此声称 GPU 验证通过。
+- 尚未接入模型加载、Whitening 统计、模块权重替换、完整 PPL 或 Sequential LoRA。
+- 下一步唯一优先任务：在服务器运行 CPU algebra tests，再做第 0 层 up_proj 的真实双卡 TSQR 与单卡参考 SVD 对照；未通过前不处理 down_proj 和全模型。

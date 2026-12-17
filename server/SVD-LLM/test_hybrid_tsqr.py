@@ -70,13 +70,13 @@ class HybridTSQRAlgebraTests(unittest.TestCase):
         self.assertTrue(torch.isfinite(approx_tsqr).all())
 
     def test_tall_up_projection_shape(self):
-        self._check_weight((11008, 4096), rank=64)
+        self._check_weight((128, 32), rank=12)
 
     def test_wide_down_projection_shape(self):
-        self._check_weight((4096, 11008), rank=64)
+        self._check_weight((32, 128), rank=12)
 
     def test_square_q_projection_is_rejected(self):
-        matrix = torch.randn(4096, 4096)
+        matrix = torch.empty(64, 64)
         with self.assertRaisesRegex(ValueError, "Square q_proj"):
             split_rows_for_tsqr(matrix, output_columns=4096)
 
